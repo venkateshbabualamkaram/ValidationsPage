@@ -90,15 +90,24 @@ public class UserServiceImpl implements UserService{
 	}
 
 	@Override
-	public boolean login(LoginDto login) {
+	public User_Dtls login(LoginDto login) {
 		// TODO Auto-generated method stub
 		User_Dtls user=repo.findByNameAndPwd(login.getName(),login.getPassword());
-		System.out.println(user);
-		if(user.getName().equals(login.getName()) && user.getPwd().equals(login.getPassword())) {
-			session.setAttribute("user", user.getUser_Id());
-			return true;
+		
+		System.out.println("user form db:"+user);
+		
+		if(user!=null) {
+			 session.setAttribute("userId", user.getUserId());
+			 
+			 Object entity=session.getAttribute("userId");
+			 
+			 System.out.println("Login session ID:"+session.getId());
+			 
+			 System.out.println(entity);
+			 
+			return user;
 		}
-		return false;
+		return null;
 	}
 
 	@Override

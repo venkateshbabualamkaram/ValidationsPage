@@ -9,11 +9,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import in.venkyit.Entity.User_Dtls;
 import in.venkyit.bind.ForgotDto;
 import in.venkyit.bind.FormDto;
 import in.venkyit.bind.LoginDto;
 import in.venkyit.bind.Unlock;
 import in.venkyit.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @CrossOrigin(origins="http://localhost:3000")
@@ -22,6 +25,8 @@ public class UserController {
 	@Autowired
 	private UserService service;
 	
+	@Autowired
+	private HttpSession session;
 	
 	@PostMapping("/signup")
 	public ResponseEntity<String> SignUp(@RequestBody FormDto form){
@@ -43,15 +48,15 @@ public class UserController {
 	}
 	
 	@PostMapping("/login")
-	public ResponseEntity<String> login(@RequestBody LoginDto login){
-		
-		boolean status=service.login(login);
-		
-		if(status) {
-			return new ResponseEntity<>("login successful",HttpStatus.OK);
-		}else {
-			return new ResponseEntity<>("invalid credentials",HttpStatus.BAD_GATEWAY);
-		}
+	public ResponseEntity<User_Dtls> login(@RequestBody LoginDto login){
+
+	    User_Dtls user = service.login(login);
+
+	    if(user != null){
+	        return ResponseEntity.ok(user);
+	    }
+
+	    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
 	}
 	
 	@PostMapping("/forgot")
@@ -64,5 +69,16 @@ public class UserController {
 		}else {
 			return new ResponseEntity<>("mail is not end there is a problem here",HttpStatus.BAD_GATEWAY);
 		}
+	}
+	
+	@GetMapping("/logout")
+	public ResponseEntity<?> logOut(HttpServletRequest request){
+		
+		HttpSession session=request.getSession(false);
+		
+		if(session!=null) {
+			session.invalidate();
+		}
+		return ResponseEntity.ok("logout successfull");
 	}
 }

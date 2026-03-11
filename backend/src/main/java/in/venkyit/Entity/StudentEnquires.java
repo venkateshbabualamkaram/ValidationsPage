@@ -2,7 +2,7 @@ package in.venkyit.Entity;
 
 import java.time.LocalDate;
 
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.ToString;
 
 @Entity
 @Table(name="AIT_STUDENT_ENQUIRES")
@@ -29,7 +30,7 @@ public class StudentEnquires {
 	private String studentName;
 	
 	@Column(name="PHNO")
-	private Integer phno;
+	private String phno;
 	
 	@Column(name="CLASS_MODE")
 	private String classMode;
@@ -48,6 +49,8 @@ public class StudentEnquires {
 	private LocalDate updatedDate;
 	
 	@ManyToOne
-	@JoinColumn(name="USER_ID",referencedColumnName="USER_ID")
+	@JoinColumn(name="USER_ID")
+	@JsonIgnore
+	 @ToString.Exclude
 	private User_Dtls user;
 }
